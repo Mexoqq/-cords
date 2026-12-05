@@ -11,7 +11,6 @@ public class CordsConfig {
     /** Placeholders: {x} {y} {z} {dim} {name} */
     public String format = "My coords: {x} {y} {z} ({dim})";
     public String privateCommand = "msg";   // used by /cords and /cords <player>
-    public String publicCommand = "tell";   // used by /cordspublic <player>
     public boolean decimals = false;        // false = whole blocks, true = 1 decimal
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

@@ -33,12 +33,13 @@ public class CordsClient implements ClientModInitializer {
                     .suggests((ctx, b) -> SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), b))
                     .executes(c -> { send(Minecraft.getInstance(), CordsConfig.INSTANCE.privateCommand, StringArgumentType.getString(c, "player")); return 1; })));
 
-            // /cordspublic <player> -> /tell <player> <coords>
+            // /cordspublic -> your coords in the public (global) chat
             dispatcher.register(ClientCommandManager.literal("cordspublic")
-                .executes(c -> { c.getSource().sendFeedback(Component.literal("Usage: /cordspublic <player>")); return 1; })
-                .then(ClientCommandManager.argument("player", StringArgumentType.word())
-                    .suggests((ctx, b) -> SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), b))
-                    .executes(c -> { send(Minecraft.getInstance(), CordsConfig.INSTANCE.publicCommand, StringArgumentType.getString(c, "player")); return 1; })));
+                .executes(c -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    if (mc.player != null) mc.player.connection.sendChat(message(mc));
+                    return 1;
+                }));
         });
     }
 
